@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* 1. Define the Nightmare Palette in Tailwind Theme */
+@theme {
+  --color-background-deep: #0E0000;
+  --color-nightmare-crimson: #ED3030;
+  --color-nightmare-fire: #FF5050;
+  --color-nightmare-muted: #601010;
+}
+
+/* 2. Tell Tailwind where to look (Since your structure is at root) */
+@source "../components";
+
+html {
+  scroll-behavior: smooth;
+  /* Use the new deep background color for the overall body */
+  background-color: var(--color-background-deep);
+  /* The crimson red looks fantastic as default text on this background */
+  color: var(--color-nightmare-crimson);
+}
