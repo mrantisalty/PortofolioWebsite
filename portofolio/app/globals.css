@@ -2,19 +2,149 @@
 
 /* 1. Define the Nightmare Palette in Tailwind Theme */
 @theme {
-  --color-background-deep: #0E0000;
-  --color-nightmare-crimson: #ED3030;
-  --color-nightmare-fire: #FF5050;
-  --color-nightmare-muted: #601010;
+  --color-background-deep: #050608;
+  --color-nightmare-crimson: #e9ecf5;
+  --color-nightmare-fire: #ffffff;
+  --color-nightmare-muted: #2f3440;
 }
 
 /* 2. Tell Tailwind where to look (Since your structure is at root) */
 @source "../components";
+@source "../app";
 
 html {
   scroll-behavior: smooth;
-  /* Use the new deep background color for the overall body */
+  scroll-snap-type: y mandatory;
   background-color: var(--color-background-deep);
-  /* The crimson red looks fantastic as default text on this background */
   color: var(--color-nightmare-crimson);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+}
+
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 100% at 50% 50%, rgba(24, 27, 34, 0.45), rgba(3, 4, 7, 0.96)),
+    linear-gradient(120deg, #0f1218 0%, #090b11 42%, #04060a 100%);
+}
+
+.hero-scene-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hero-fg-wrap {
+  position: absolute;
+  inset: auto 0 10%;
+  z-index: 30;
+  text-align: center;
+  padding-inline: 1.5rem;
+}
+
+.hero-fg-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(245, 247, 255, 0.96);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.58);
+}
+
+.hero-fg-subtitle {
+  margin: 0.75rem auto 0;
+  max-width: 50rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  color: rgba(216, 220, 233, 0.85);
+}
+
+.portfolio-copy {
+  transition: opacity 180ms ease, transform 220ms ease;
+  will-change: opacity, transform;
+}
+
+.portfolio-copy-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio-copy-exit {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.glass-menu-trigger {
+  padding: 0.95rem 1.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(60, 67, 85, 0.44), rgba(30, 33, 45, 0.46));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -10px 18px rgba(5, 7, 14, 0.42),
+    0 8px 26px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.18);
+}
+
+.glass-menu-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(120% 160% at 10% 100%, rgba(255, 140, 70, 0.12), rgba(255, 140, 70, 0) 44%),
+    radial-gradient(95% 130% at 100% 0%, rgba(78, 124, 255, 0.12), rgba(78, 124, 255, 0) 46%),
+    linear-gradient(145deg, rgba(13, 15, 22, 0.6), rgba(6, 8, 13, 0.58));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -12px 30px rgba(5, 7, 12, 0.45),
+    0 22px 48px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.glass-menu-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(2rem - 1px);
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-menu-item {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.glass-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.glass-menu-item.is-active {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
 }
